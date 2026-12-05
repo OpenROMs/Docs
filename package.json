@@ -1,0 +1,19 @@
+{
+  "name": "openrom-docs",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official OpenROM documentation site (Astro Starlight).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check:links": "node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14",
+    "sharp": "^0.34.5"
+  }
+}

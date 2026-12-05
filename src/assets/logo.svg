@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="OpenROM">
+  <defs>
+    <linearGradient id="openrom-gradient" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e94560" />
+      <stop offset="1" stop-color="#9b59ff" />
+    </linearGradient>
+  </defs>
+  <path d="M32 4.5 55.7 18v27L32 58.5 8.3 45V18Z" fill="none" stroke="url(#openrom-gradient)" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M32 15.5 46.5 24v15L32 47.5 17.5 39V24Z" fill="#e94560" fill-opacity="0.14" />
+  <path d="M32 22a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" fill="url(#openrom-gradient)" />
+  <path d="M32 22v-6.5M32 48.5V42" stroke="url(#openrom-gradient)" stroke-width="2.5" stroke-linecap="round" />
+</svg>

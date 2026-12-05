@@ -1,0 +1,58 @@
+name: Deploy docs to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # `secrets` cannot be used in a job-level if; degrade to a no-op when unset.
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - name: Skip when Cloudflare credentials are absent
+        if: env.HAS_CLOUDFLARE != 'true'
+        run: echo "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not configured — skipping."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_CLOUDFLARE == 'true'
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_CLOUDFLARE == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: env.HAS_CLOUDFLARE == 'true'
+        run: npm ci
+
+      - name: Build site at the domain root
+        if: env.HAS_CLOUDFLARE == 'true'
+        run: npm run build
+        env:
+          DOCS_SITE: ${{ vars.DOCS_SITE || 'https://openrom-docs.pages.dev' }}
+          DOCS_BASE: ''
+
+      - name: Check internal links
+        if: env.HAS_CLOUDFLARE == 'true'
+        run: npm run check:links
+        env:
+          DOCS_BASE: ''
+
+      - name: Deploy
+        if: env.HAS_CLOUDFLARE == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=openrom-docs

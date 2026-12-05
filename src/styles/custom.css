@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ---------------------------------------------------------------
+   OpenROM docs theme — matches the SourceForge site and the Store:
+   deep navy/black surfaces, red primary accent, cyan secondary.
+   --------------------------------------------------------------- */
+
+:root {
+  --sl-font: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --openrom-heading: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
+  --openrom-cyan: #00d4ff;
+  --openrom-purple: #9b59ff;
+  --openrom-red: #e94560;
+  --openrom-glow: 0 0 0 1px rgba(233, 69, 96, 0.22), 0 18px 60px -24px rgba(233, 69, 96, 0.45);
+}
+
+/* Dark theme (default) */
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #3a0c17;
+  --sl-color-accent: #e94560;
+  --sl-color-accent-high: #ff97aa;
+
+  --sl-color-white: #f0f0f8;
+  --sl-color-gray-1: #dcdcec;
+  --sl-color-gray-2: #b3b3cc;
+  --sl-color-gray-3: #8888a4;
+  --sl-color-gray-4: #4c4c66;
+  --sl-color-gray-5: #232338;
+  --sl-color-gray-6: #141420;
+  --sl-color-black: #0a0a0f;
+
+  --sl-color-bg: #0a0a0f;
+  --sl-color-bg-nav: rgba(16, 16, 25, 0.92);
+  --sl-color-bg-sidebar: #0d0d15;
+  --sl-color-hairline-shade: rgba(255, 255, 255, 0.07);
+  --sl-color-hairline: rgba(255, 255, 255, 0.07);
+  --sl-color-text: #dcdcec;
+  --sl-color-text-accent: #ff97aa;
+  --sl-color-text-invert: #0a0a0f;
+}
+
+/* Light theme keeps the same accent but on a warm paper background */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ffe2e7;
+  --sl-color-accent: #cf2743;
+  --sl-color-accent-high: #7d1226;
+
+  --sl-color-white: #14141f;
+  --sl-color-gray-1: #232338;
+  --sl-color-gray-2: #3a3a52;
+  --sl-color-gray-3: #5c5c78;
+  --sl-color-gray-4: #8a8aa4;
+  --sl-color-gray-5: #d4d4e2;
+  --sl-color-gray-6: #ececf4;
+  --sl-color-gray-7: #f7f7fb;
+  --sl-color-black: #ffffff;
+
+  --sl-color-bg: #fbfbfd;
+  --sl-color-bg-nav: rgba(255, 255, 255, 0.9);
+  --sl-color-bg-sidebar: #f4f4f9;
+  --sl-color-hairline-shade: rgba(10, 10, 15, 0.09);
+  --sl-color-text-accent: #b01f39;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.site-title,
+.hero h1 {
+  font-family: var(--openrom-heading);
+  letter-spacing: -0.02em;
+}
+
+.site-title {
+  font-weight: 700;
+}
+
+/* Navbar */
+:root[data-theme='dark'] header.header {
+  border-bottom: 1px solid var(--sl-color-hairline);
+  background: var(--sl-color-bg-nav);
+  backdrop-filter: blur(14px);
+}
+
+/* Sidebar section labels */
+.sidebar-content .group-label > span,
+.sidebar-content summary .group-label {
+  font-family: var(--openrom-heading);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: var(--sl-text-xs);
+}
+
+/* Links */
+a:hover {
+  color: var(--sl-color-text-accent);
+}
+
+/* Inline code */
+:root[data-theme='dark'] :not(pre) > code {
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.16);
+  color: #9fe8ff;
+  border-radius: 0.35rem;
+}
+
+/* Code blocks */
+:root[data-theme='dark'] .expressive-code .frame {
+  border: 1px solid var(--sl-color-hairline);
+  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* Tables */
+table {
+  font-size: var(--sl-text-sm);
+}
+
+:root[data-theme='dark'] th {
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--openrom-heading);
+}
+
+/* Asides pick up the accent colours */
+:root[data-theme='dark'] .starlight-aside--tip {
+  border-color: rgba(0, 212, 255, 0.35);
+}
+:root[data-theme='dark'] .starlight-aside--caution {
+  border-color: rgba(244, 197, 66, 0.4);
+}
+
+/* Hero / splash page */
+:root[data-theme='dark'] .hero {
+  position: relative;
+}
+
+.hero h1 {
+  background: linear-gradient(100deg, #f0f0f8 10%, #ff97aa 55%, #9b59ff 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero .tagline {
+  color: var(--sl-color-gray-2);
+  max-width: 46rem;
+}
+
+/* Splash page cards */
+.card {
+  border-radius: 0.9rem;
+}
+
+:root[data-theme='dark'] .card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  border: 1px solid var(--sl-color-hairline);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+:root[data-theme='dark'] .card:hover {
+  border-color: rgba(233, 69, 96, 0.5);
+  transform: translateY(-2px);
+}
+
+.card .title {
+  font-family: var(--openrom-heading);
+}
+
+/* Search dialog */
+:root[data-theme='dark'] dialog {
+  border: 1px solid var(--sl-color-hairline);
+}
+
+/* Keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+/* Small utility: status pills used in the docs */
+.pill {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+  border: 1px solid var(--sl-color-hairline);
+}

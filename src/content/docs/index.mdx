@@ -1,0 +1,86 @@
+---
+title: OpenROM Docs
+description: Official documentation for OpenROM — convert, patch, compress and organise your retro ROM library.
+template: splash
+hero:
+  tagline: One toolkit for every ROM job. Convert disc images, apply patches, audit MAME sets, and keep your library tidy — offline, private, and cross-platform.
+  image:
+    file: ../../assets/logo.svg
+    alt: OpenROM
+  actions:
+    - text: Install OpenROM
+      link: getting-started/installation/
+      icon: rocket
+      variant: primary
+    - text: Quick start
+      link: getting-started/quick-start/
+      icon: open-book
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Start here
+
+<CardGrid>
+  <LinkCard
+    title="Installation"
+    description="Winget, Chocolatey, Homebrew, Flatpak, AppImage and the Portable ZIP."
+    href="getting-started/installation/"
+  />
+  <LinkCard
+    title="Quick start"
+    description="Drop a file, pick a format, convert. Your first job in under a minute."
+    href="getting-started/quick-start/"
+  />
+  <LinkCard
+    title="CLI reference"
+    description="Every openrom-core flag, plus scripting recipes for bulk work."
+    href="cli/reference/"
+  />
+  <LinkCard
+    title="Troubleshooting"
+    description="Antivirus false positives, Gatekeeper, missing tools and checksums."
+    href="troubleshooting/faq/"
+  />
+</CardGrid>
+
+## What OpenROM does
+
+| Job | What it covers |
+| --- | --- |
+| **Convert** | ISO, BIN/CUE, GDI, CDI, IMG, ECM, CHD, CSO, ZSO, RVZ, WIA, WBFS and GCZ. Xbox XISO, Wii U WUA, NKit and Saturn SSP ship as `.orplug` extensions. |
+| **Patch** | IPS, IPS32, UPS, BPS, PPF, APS, EBP, DPS, xdelta3, SSP and DCP — 11 formats with automatic detection. |
+| **Compress** | ZIP and 7Z with fast / normal / ultra presets, plus smart skip for formats that are already compressed. |
+| **Organise** | No-Intro and Redump DAT matching, ROM renamer, 1G1R filtering, M3U playlists and BIN merging. |
+| **Audit** | MAME / Logiqx set auditing with BIOS, parent and CHD checks. |
+| **Verify** | Streaming CRC32, MD5, SHA-1 and SHA-256 hashes, plus optional Hasheous and RetroAchievements lookups. |
+
+## The ecosystem
+
+<CardGrid>
+  <LinkCard
+    title="Marketplace"
+    description="Community plugins and themes for OpenROM."
+    href="https://openrom-store.pages.dev/"
+  />
+  <LinkCard
+    title="Project website"
+    description="Downloads, release notes and the project overview."
+    href="https://openrom.sourceforge.io/"
+  />
+  <LinkCard
+    title="Source code"
+    description="M5Devs/OpenROM on GitHub — GPL-3.0."
+    href="https://github.com/M5Devs/OpenROM"
+  />
+  <LinkCard
+    title="Discord"
+    description="Ask questions and share your setup with the community."
+    href="https://discord.gg/FYEjpcFYXc"
+  />
+</CardGrid>
+
+:::note[This site replaces the GitHub Wiki]
+These pages are the maintained documentation for OpenROM. The GitHub Wiki on
+`M5Devs/OpenROM` is being retired once this site has been verified.
+:::
