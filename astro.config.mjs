@@ -31,7 +31,7 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/M5Devs/OpenROM' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/FYEjpcFYXc' },
         { icon: 'puzzle', label: 'Marketplace', href: 'https://openrom-store.pages.dev/' },
-        { icon: 'external', label: 'Project website', href: 'https://openrom.sourceforge.io/' },
+        { icon: 'external', label: 'Project website', href: 'https://openroms.github.io/' },
       ],
       editLink: {
         baseUrl: 'https://github.com/OpenROMs/docs/edit/main/',

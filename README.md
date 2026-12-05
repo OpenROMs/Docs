@@ -4,7 +4,7 @@ Official documentation for [OpenROM](https://github.com/M5Devs/OpenROM), built
 with [Astro Starlight](https://starlight.astro.build/). This site replaces the
 GitHub Wiki on `M5Devs/OpenROM`.
 
-- Project website: <https://openrom.sourceforge.io/>
+- Project website: <https://openroms.github.io/>
 - Marketplace: <https://openrom-store.pages.dev/>
 - Rendered docs: <https://openroms.github.io/Docs/>
 
