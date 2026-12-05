@@ -44,7 +44,7 @@ Two workflows are provided:
 
 | Workflow | Target | Notes |
 | --- | --- | --- |
-| `.github/workflows/deploy-pages.yml` | GitHub Pages | Builds with `DOCS_SITE=https://openroms.github.io` and `DOCS_BASE=/Docs`, then publishes `dist/`. |
+| `.github/workflows/deploy-pages.yml` | GitHub Pages | Builds with `DOCS_SITE=https://openroms.github.io` and `DOCS_BASE=/Docs`, then publishes `dist/`. Enable **Settings → Pages → Source: GitHub Actions** once; until then the job builds, checks links and skips the deploy with a notice. |
 | `.github/workflows/deploy-cloudflare.yml` | Cloudflare Pages | Builds at the domain root. Requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; skipped when they are absent. |
 
 Both run `npm ci`, `npm run build` and `npm run check:links`. The build fails on

@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.pages.outputs.enabled }}
     steps:
       - uses: actions/checkout@v5
 
@@ -39,18 +41,32 @@ jobs:
         env:
           DOCS_BASE: /Docs
 
+      # Pages must be switched on once in repository settings. Without it the
+      # deploy APIs return 404/403, so probe first and skip rather than failing
+      # every push on a repository that has not been configured yet.
+      - name: Probe GitHub Pages configuration
+        id: pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=GitHub Pages not enabled::Set Settings → Pages → Source to \"GitHub Actions\" to publish this site."
+          fi
+
       - uses: actions/configure-pages@v5
-        with:
-          # Lets the workflow create the Pages site on first run instead of
-          # failing until someone flips the switch in repository settings.
-          enablement: true
+        if: steps.pages.outputs.enabled == 'true'
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.enabled == 'true'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages_enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
