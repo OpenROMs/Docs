@@ -9,6 +9,13 @@ An `.orskin` is OpenROM's official skin package. It is a plain ZIP archive with 
 `.orskin` extension, so any ZIP tool can open it. Installing a skin never
 requires compiling code.
 
+:::note
+This page is the authoring guide. The canonical specification — JSON Schema for
+both manifest versions, reference tables and validated examples — lives in
+[OpenROMs/manifests](https://github.com/OpenROMs/manifests). Add `$schema` to your `skin.json` to get editor
+validation.
+:::
+
 Version 2 turns `.orskin` from a colour palette into a full skinning engine:
 
 | Pillar | What it adds |

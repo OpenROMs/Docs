@@ -9,6 +9,13 @@ An `.orplug` is a ZIP archive that teaches OpenROM a new conversion route or
 tool — Xbox XISO, Wii U WUA, NKit, Saturn SSP and similar. Plugins install
 without rebuilding the core application.
 
+:::note
+This page is the authoring guide. The canonical specification — JSON Schema for
+every manifest version, reference tables and validated examples — lives in
+[OpenROMs/manifests](https://github.com/OpenROMs/manifests). Add `$schema` to your `plugin.json` to get editor
+validation.
+:::
+
 ## What a plugin contains
 
 ```text
