@@ -127,7 +127,7 @@ openrom-core --input game.iso --format CHD --force-platform PS2
 ### "Unsupported format" for a route I expect
 
 Xbox XISO, Wii U WUA, NKit and Saturn SSP are plugin-provided. Install the
-matching `.orplug` from the [Marketplace](https://openrom-store.pages.dev/), then
+matching `.orplug` from the [Marketplace](https://store.openrom.dpdns.org/), then
 check `openrom-core --list-formats`.
 
 ### A job finishes but the output will not boot

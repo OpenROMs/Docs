@@ -33,13 +33,13 @@ jobs:
       - name: Build site
         run: npm run build
         env:
-          DOCS_SITE: https://openroms.github.io
-          DOCS_BASE: /Docs
+          DOCS_SITE: https://docs.openrom.dpdns.org
+          DOCS_BASE: ''
 
       - name: Check internal links
         run: npm run check:links
         env:
-          DOCS_BASE: /Docs
+          DOCS_BASE: ''
 
       # Pages must be switched on once in repository settings. Without it the
       # deploy APIs return 404/403, so probe first and skip rather than failing

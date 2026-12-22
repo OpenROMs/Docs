@@ -4,15 +4,15 @@ Official documentation for [OpenROM](https://github.com/M5Devs/OpenROM), built
 with [Astro Starlight](https://starlight.astro.build/). This site replaces the
 GitHub Wiki on `M5Devs/OpenROM`.
 
-- Project website: <https://openroms.github.io/>
-- Marketplace: <https://openrom-store.pages.dev/>
-- Rendered docs: <https://openroms.github.io/Docs/>
+- Project website: <https://openrom.dpdns.org/>
+- Marketplace: <https://store.openrom.dpdns.org/>
+- Rendered docs: <https://docs.openrom.dpdns.org/>
 
 ## Local development
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321/docs/
+npm run dev       # http://localhost:4321/
 npm run build     # static output in dist/
 npm run preview
 npm run check:links
@@ -44,7 +44,7 @@ Two workflows are provided:
 
 | Workflow | Target | Notes |
 | --- | --- | --- |
-| `.github/workflows/deploy-pages.yml` | GitHub Pages | Builds with `DOCS_SITE=https://openroms.github.io` and `DOCS_BASE=/Docs`, then publishes `dist/`. Enable **Settings → Pages → Source: GitHub Actions** once; until then the job builds, checks links and skips the deploy with a notice. |
+| `.github/workflows/deploy-pages.yml` | GitHub Pages | Builds with `DOCS_SITE=https://docs.openrom.dpdns.org` and `DOCS_BASE=''`, then publishes `dist/`. Enable **Settings → Pages → Source: GitHub Actions** once; until then the job builds, checks links and skips the deploy with a notice. |
 | `.github/workflows/deploy-cloudflare.yml` | Cloudflare Pages | Builds at the domain root. Requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; skipped when they are absent. |
 
 Both run `npm ci`, `npm run build` and `npm run check:links`. The build fails on
@@ -52,7 +52,7 @@ a broken internal link, so a red check means a link needs fixing before the site
 updates.
 
 To serve from a different origin, set `DOCS_SITE` and `DOCS_BASE` at build time.
-`DOCS_BASE` is the URL path prefix (`/Docs`) and must not be set for a root
+`DOCS_BASE` is the URL path prefix; leave it empty for the custom-domain root
 deployment.
 
 ## Licensing

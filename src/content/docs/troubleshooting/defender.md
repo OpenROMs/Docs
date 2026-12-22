@@ -59,7 +59,7 @@ the [checksum instructions](../checksums/) for your platform.
 The Portable ZIP is the easiest build to reason about: nothing is installed, and
 you can see exactly what is in the folder.
 
-1. Download <https://openrom-store.pages.dev/dl/windows-portable>.
+1. Download <https://store.openrom.dpdns.org/dl/windows-portable>.
 2. Extract it to a folder you control, for example `C:\Tools\OpenROM`.
 3. Verify the bundled tools against the published SHA-256 list — see
    [Checksums & verification](../checksums/).

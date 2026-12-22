@@ -2,12 +2,12 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// The default target is the GitHub Pages project site:
-//   https://openroms.github.io/Docs/
+// The default target is the custom-domain root:
+//   https://docs.openrom.dpdns.org/
 // Cloudflare Pages builds from the same tree at the domain root; set
 // DOCS_SITE/DOCS_BASE to override, as the deploy workflows do.
-const site = process.env.DOCS_SITE ?? 'https://openroms.github.io';
-const base = process.env.DOCS_BASE ?? '/Docs';
+const site = process.env.DOCS_SITE ?? 'https://docs.openrom.dpdns.org';
+const base = process.env.DOCS_BASE ?? '/';
 
 export default defineConfig({
   site,
@@ -30,8 +30,8 @@ export default defineConfig({
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/M5Devs/OpenROM' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/FYEjpcFYXc' },
-        { icon: 'puzzle', label: 'Marketplace', href: 'https://openrom-store.pages.dev/' },
-        { icon: 'external', label: 'Project website', href: 'https://openroms.github.io/' },
+        { icon: 'puzzle', label: 'Marketplace', href: 'https://store.openrom.dpdns.org/' },
+        { icon: 'external', label: 'Project website', href: 'https://openrom.dpdns.org/' },
       ],
       editLink: {
         baseUrl: 'https://github.com/OpenROMs/docs/edit/main/',
@@ -46,7 +46,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             property: 'og:image',
-            content: `${site}${base}/images/romeo.png`,
+            content: `${site}${base.replace(/\/$/, '')}/images/romeo.png`,
           },
         },
         {

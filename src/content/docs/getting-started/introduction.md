@@ -43,7 +43,7 @@ reproduced exactly on the command line.
 - **Auditing** for MAME and Logiqx DAT sets, including BIOS and CHD checks.
 - **Dreamcast tools**: IP.BIN editor, GDI track inspector, DCP patcher.
 - **Plugins and themes**: `.orplug` extensions and `.orskin` skins from the
-  [Marketplace](https://openrom-store.pages.dev/).
+  [Marketplace](https://store.openrom.dpdns.org/).
 
 ## Where to go next
 

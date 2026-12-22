@@ -40,7 +40,7 @@ jobs:
         if: env.HAS_CLOUDFLARE == 'true'
         run: npm run build
         env:
-          DOCS_SITE: ${{ vars.DOCS_SITE || 'https://openrom-docs.pages.dev' }}
+          DOCS_SITE: ${{ vars.DOCS_SITE || 'https://docs.openrom.dpdns.org' }}
           DOCS_BASE: ''
 
       - name: Check internal links

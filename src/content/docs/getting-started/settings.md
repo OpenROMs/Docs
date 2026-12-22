@@ -92,7 +92,7 @@ request flow and how to revoke access.
 
 The app checks for a new release on startup and shows a banner when one exists.
 It does not download or install anything on its own; use the
-[download page](https://openrom-store.pages.dev/download) or your package manager.
+[download page](https://store.openrom.dpdns.org/download) or your package manager.
 
 ## Logs
 

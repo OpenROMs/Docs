@@ -70,7 +70,7 @@ openrom-core --input "modded.iso" --format CHD --force-platform PS2
 Yes. Download the `.flatpak` bundle and install it locally:
 
 ```bash
-curl -L -o OpenROM.flatpak https://openrom-store.pages.dev/dl/flatpak
+curl -L -o OpenROM.flatpak https://store.openrom.dpdns.org/dl/flatpak
 flatpak install --user OpenROM.flatpak
 ```
 

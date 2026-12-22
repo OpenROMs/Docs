@@ -77,7 +77,7 @@ copyrighted data.
 - **PPF patches a disc image, not a file inside it.** Extract, patch, and rebuild
   if the patch targets a file inside an ISO.
 - **Saturn SSP** patches are applied through the bundled Saturn Patcher
-  extension flow; check the [Marketplace](https://openrom-store.pages.dev/) for
+  extension flow; check the [Marketplace](https://store.openrom.dpdns.org/) for
   the current package.
 
 ## Where to find patches

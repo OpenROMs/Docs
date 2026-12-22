@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-The [OpenROM Marketplace](https://openrom-store.pages.dev/) is the official
+The [OpenROM Marketplace](https://store.openrom.dpdns.org/) is the official
 catalogue for `.orplug` extensions and `.orskin` themes. It is a metadata-only
 store: bundles are hosted on SourceForge, the catalogue verifies them by SHA-256,
 and nothing is served that has not been reviewed.
@@ -44,7 +44,7 @@ Themes are labelled separately with a 🎨 badge.
 The storefront exposes a read-only JSON catalogue used by the desktop app:
 
 ```bash
-curl -s https://openrom-store.pages.dev/api/plugins.json | jq '.[0]'
+curl -s https://store.openrom.dpdns.org/api/plugins.json | jq '.[0]'
 ```
 
 Each entry carries `id`, `name`, `version`, `minCoreVersion`, `publisherId`,
@@ -84,7 +84,7 @@ rejected.
 
 ## Related links
 
-- Marketplace: <https://openrom-store.pages.dev/>
-- Desktop app downloads: <https://openrom-store.pages.dev/download>
+- Marketplace: <https://store.openrom.dpdns.org/>
+- Desktop app downloads: <https://store.openrom.dpdns.org/download>
 - Plugin format: [Plugins (.orplug)](../plugins/)
 - Theme format: [Themes (.orskin v2)](../themes/)

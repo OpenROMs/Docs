@@ -14,7 +14,7 @@ simplest path; the Flatpak works too if you prefer sandboxed installs.
 2. Download the x86_64 AppImage:
 
    ```bash
-   curl -L -o OpenROM.AppImage https://openrom-store.pages.dev/dl/linux-appimage
+   curl -L -o OpenROM.AppImage https://store.openrom.dpdns.org/dl/linux-appimage
    chmod +x OpenROM.AppImage
    ```
 
@@ -32,7 +32,7 @@ simplest path; the Flatpak works too if you prefer sandboxed installs.
 ### Flatpak alternative
 
 ```bash
-curl -L -o OpenROM.flatpak https://openrom-store.pages.dev/dl/flatpak
+curl -L -o OpenROM.flatpak https://store.openrom.dpdns.org/dl/flatpak
 flatpak install --user OpenROM.flatpak
 ```
 

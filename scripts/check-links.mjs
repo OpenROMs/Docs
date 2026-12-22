@@ -6,7 +6,7 @@ import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const DIST = path.resolve('dist');
-const BASE = process.env.DOCS_BASE ?? '/Docs';
+const BASE = process.env.DOCS_BASE ?? '/';
 const BASE_PREFIX = BASE.replace(/\/$/, '');
 
 if (!existsSync(DIST)) {

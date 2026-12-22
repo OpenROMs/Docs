@@ -42,14 +42,14 @@ publishes.
 Download the installer and run it:
 
 ```text
-https://openrom-store.pages.dev/dl/windows-setup
+https://store.openrom.dpdns.org/dl/windows-setup
 ```
 
 ### Portable ZIP
 
 No installer, no registry entries, no admin rights:
 
-1. Download <https://openrom-store.pages.dev/dl/windows-portable>.
+1. Download <https://store.openrom.dpdns.org/dl/windows-portable>.
 2. Extract the ZIP anywhere — a USB stick works.
 3. Run `OpenROM.exe`.
 
@@ -69,12 +69,12 @@ troubleshooting notes before choosing **More info → Run anyway** — see
 
 ```bash
 # x86_64
-curl -L -o OpenROM.AppImage https://openrom-store.pages.dev/dl/linux-appimage
+curl -L -o OpenROM.AppImage https://store.openrom.dpdns.org/dl/linux-appimage
 chmod +x OpenROM.AppImage
 ./OpenROM.AppImage
 
 # arm64 (Raspberry Pi, ARM laptops, some handhelds)
-curl -L -o OpenROM-arm64.AppImage https://openrom-store.pages.dev/dl/linux-appimage-arm64
+curl -L -o OpenROM-arm64.AppImage https://store.openrom.dpdns.org/dl/linux-appimage-arm64
 chmod +x OpenROM-arm64.AppImage
 ./OpenROM-arm64.AppImage
 ```
@@ -84,7 +84,7 @@ chmod +x OpenROM-arm64.AppImage
 Download the bundle first — Flatpak refuses remote bundle URLs:
 
 ```bash
-curl -L -o OpenROM.flatpak https://openrom-store.pages.dev/dl/flatpak
+curl -L -o OpenROM.flatpak https://store.openrom.dpdns.org/dl/flatpak
 flatpak install --user OpenROM.flatpak
 flatpak run io.github.M5Devs.OpenROM
 ```
@@ -102,8 +102,8 @@ Extract it and run `./OpenROM` from the extracted directory, or copy
 
 | Chip | Download |
 | --- | --- |
-| Apple Silicon (M1–M4) | <https://openrom-store.pages.dev/dl/macos-arm64> |
-| Intel | <https://openrom-store.pages.dev/dl/macos-x86_64> |
+| Apple Silicon (M1–M4) | <https://store.openrom.dpdns.org/dl/macos-arm64> |
+| Intel | <https://store.openrom.dpdns.org/dl/macos-x86_64> |
 
 Open the `.dmg`, drag **OpenROM** into **Applications**, then launch it.
 
