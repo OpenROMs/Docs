@@ -29,8 +29,8 @@ its hash against the [published checksums](../checksums/).
 
 ### Portable build cannot find its tools
 
-`OpenROM.exe` expects `assets/` next to it. If you moved only the `.exe`, move
-the whole extracted folder instead.
+`OpenROM-GUI.exe` expects `assets/` next to it. If you moved only the `.exe`,
+move the whole extracted folder instead.
 
 ## Linux
 
@@ -83,8 +83,12 @@ export OPENROM_7Z=/usr/bin/7zz
 
 ### Fractional scaling looks blurry on Wayland
 
-Flutter renders at integer scale factors. If the window looks soft at 125 % or
-150 %, set an explicit scale or run under XWayland as a workaround.
+Qt Widgets uses the desktop scale factor. If the window looks soft at 125 % or
+150 %, set an explicit scale or run under XWayland as a workaround:
+
+```bash
+QT_SCALE_FACTOR=1.25 ./OpenROM-GUI
+```
 
 ## macOS
 
@@ -99,12 +103,12 @@ xattr -cr /Applications/OpenROM.app
 Then launch it normally. If macOS still refuses, right-click the app and choose
 **Open** once.
 
-### `openrom-core` is not executable
+### `openrom` is not executable
 
 Archives do not always preserve the executable bit:
 
 ```bash
-chmod +x ./openrom-core
+chmod +x ./openrom
 ```
 
 ### Homebrew cask reports a checksum mismatch
@@ -121,14 +125,14 @@ available.
 Fan translations and hacks overwrite header bytes. Force the platform:
 
 ```bash
-openrom-core --input game.iso --format CHD --force-platform PS2
+openrom --input game.iso --format CHD --force-platform PS2
 ```
 
 ### "Unsupported format" for a route I expect
 
 Xbox XISO, Wii U WUA, NKit and Saturn SSP are plugin-provided. Install the
 matching `.orplug` from the [Marketplace](https://store.openrom.dpdns.org/), then
-check `openrom-core --list-formats`.
+check `openrom --list-formats`.
 
 ### A job finishes but the output will not boot
 

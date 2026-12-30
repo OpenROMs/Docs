@@ -18,8 +18,8 @@ lookups) are off until you turn them on.
 
 | Component | What it is | When to use it |
 | --- | --- | --- |
-| **OpenROM** | A Flutter desktop app with drag-and-drop, a job queue, live logs and themed UI. | Day-to-day work: a handful of files, previewing options, editing CUE sheets. |
-| **openrom-core** | The headless CLI that powers the GUI. It ships in every release. | Scripting, batch jobs, servers, Steam Deck, and anything you want to automate. |
+| **OpenROM-GUI** | A Qt Widgets desktop app with drag-and-drop, a job queue, live terminal logs and themed UI. | Day-to-day work: a handful of files, previewing options, editing CUE sheets. |
+| **openrom** | The headless C++17 CLI that links the same engine. It ships in every release. | Scripting, batch jobs, servers, Steam Deck, and anything you want to automate. |
 
 Both share the same conversion engine, so a job started in the GUI can be
 reproduced exactly on the command line.
@@ -28,9 +28,9 @@ reproduced exactly on the command line.
 
 | Platform | Packages |
 | --- | --- |
-| Windows | Winget, Chocolatey, Setup `.exe`, Portable `.zip` |
-| Linux (x86_64 and arm64) | AppImage, Flatpak, tarball |
-| macOS (Apple Silicon and Intel) | `.dmg`, Homebrew cask |
+| Windows | Winget, Chocolatey, Setup `.exe`, Portable `.zip`, unsigned Microsoft Store `.msix` |
+| Linux (x86_64 and arm64) | AppImage, Flatpak, Core CLI archive |
+| macOS (Apple Silicon and Intel) | `.dmg`, Homebrew cask, Core CLI archive |
 
 ## What's in the box
 
@@ -44,6 +44,9 @@ reproduced exactly on the command line.
 - **Dreamcast tools**: IP.BIN editor, GDI track inspector, DCP patcher.
 - **Plugins and themes**: `.orplug` extensions and `.orskin` skins from the
   [Marketplace](https://store.openrom.dpdns.org/).
+- **Privacy controls**: update checks, RetroAchievements, Hasheous and Sentry
+  crash reporting are all strictly opt-in. Crash reports are scrubbed of paths,
+  ROM names, usernames and CLI arguments before sending.
 
 ## Where to go next
 

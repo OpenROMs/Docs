@@ -28,7 +28,7 @@ src/content/docs/
 ├── index.mdx                  # splash landing page
 ├── getting-started/           # install, quick start, introduction
 ├── guides/                    # formats, patching, MAME, 1G1R, Dreamcast, …
-├── cli/                       # openrom-core reference and scripting
+├── cli/                       # openrom reference and scripting
 ├── ecosystem/                 # plugins, themes, marketplace
 ├── troubleshooting/           # FAQ, Defender, checksums, platforms
 └── project/                   # Steam Deck, contributing, translations, licensing

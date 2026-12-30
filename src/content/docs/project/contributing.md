@@ -20,7 +20,7 @@ include:
 | Detail | Example |
 | --- | --- |
 | OS and version | Windows 11, Ubuntu 22.04, macOS 15 |
-| Dart version | output of `dart --version` |
+| OpenROM version | Help → About, or `openrom --version` |
 | Steps to reproduce | the file, the conversion, the settings |
 | Expected vs actual | what you expected, what happened |
 | Log file | attached, not pasted inline |
@@ -53,11 +53,11 @@ Screenshots or terminal output help reviewers.
 
 New routes normally belong in the core engine:
 
-1. Add the format to the detection table in `core/lib/src/detector.dart`.
-2. Add the route to the conversion map.
-3. Implement the dispatch in `core/lib/src/converter.dart`.
-4. Parse tool output into progress events.
-5. Add a test fixture and a real-file smoke test.
+1. Add the format to the detection table in `core/src/detector.cpp`.
+2. Add the route to the conversion map in `core/src/converter.cpp`.
+3. Implement the tool dispatch in `core/src/process.cpp`.
+4. Parse tool output into progress events for the GUI terminal log.
+5. Add a Catch2 fixture and a real-file smoke test in `core/tests/`.
 
 Formats that wrap a third-party binary can ship as a `.orplug` extension instead
 — see [Plugins](../../ecosystem/plugins/). That is usually the better choice for
@@ -65,36 +65,35 @@ console-specific or licensed tooling.
 
 ## Code style
 
-- **Dart 3.14+ / Flutter 3.50+** — use modern syntax (patterns, records, sealed
-  classes).
-- Type annotations on all function signatures.
-- Log through `core/lib/src/logger.dart`; never `print()` in core logic.
-- No hardcoded paths: resolve tools and directories through
-  `core/lib/src/config.dart`.
-- One class per file in `gui/lib/screens/`.
-- Never block the UI thread; use `async`/`await` or isolates.
+- **C++17 and Qt Widgets** — keep the core headless and the GUI on Qt 5.15 or
+  Qt 6. Avoid Windows 10-only APIs; the desktop build targets Windows 7 SP1+.
+- User-facing Qt strings use `tr(...)`; add them to every `gui/i18n/*.ts`
+  catalog and run `python3 scripts/check_qt_translations.py`.
+- Log through the core logger; never `print()` in core logic.
+- No hardcoded paths: resolve tools and directories through the core config.
+- Keep long work on worker threads; never block the Qt UI thread.
 
 ## Building from source
 
 ```bash
 # CLI and core
-cd core
-dart pub get
-dart run bin/openrom.dart --help
+cmake -S core -B core/build -DCMAKE_BUILD_TYPE=Release
+cmake --build core/build --parallel
+ctest --test-dir core/build --output-on-failure
 
-# GUI
-cd ../gui
-flutter pub get
-flutter run -d linux    # or windows / macos
+# Qt Widgets GUI (Qt 5 or Qt 6)
+cmake -S gui -B gui/build -DOPENROM_QT_MAJOR=5
+cmake --build gui/build --parallel
+xvfb-run -a ctest --test-dir gui/build --output-on-failure
 ```
 
-Platform build scripts live at the repository root: `build_linux.sh`,
-`build_mac.sh`, `build_windows.bat`.
+Use `-DOPENROM_QT_MAJOR=6` for Qt 6. Platform packaging lives in
+`.github/workflows/` and `packaging/`.
 
 ## Translating
 
-The app ships 11 locales and translations are managed on Crowdin via
-`crowdin.yml`. You do not need to touch Dart code to translate. See
+The app ships 12 locales and translations are managed on Crowdin via
+`crowdin.yml`. You do not need to touch C++ or Qt code to translate. See
 [TRANSLATORS.md](https://github.com/M5Devs/OpenROM/blob/main/TRANSLATORS.md) for
 the current language list, credit policy and how to claim a locale.
 

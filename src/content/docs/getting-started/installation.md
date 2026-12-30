@@ -5,9 +5,10 @@ sidebar:
   order: 2
 ---
 
-Every release ships the Flutter desktop app (`OpenROM`) together with the
-headless CLI (`openrom-core`). Pick the method that matches how you like to
-manage software.
+Every release ships the Qt Widgets desktop app (`OpenROM-GUI`) together with
+the headless CLI (`openrom`) and the five platform Core CLI archives. Windows
+builds also include an unsigned MSIX package for Microsoft Store submission.
+Pick the method that matches how you like to manage software.
 
 :::tip[Always-latest links]
 The links on this page use the Marketplace's `/dl/<target>` redirects. They
@@ -34,8 +35,22 @@ Winget installs the current release and can upgrade it later with
 choco install openrom
 ```
 
-The Chocolatey package wraps the same signed-off installer that the release
+The Chocolatey package wraps the same NSIS installer that the release
 publishes.
+
+### Microsoft Store MSIX
+
+The release carries an unsigned `OpenROM-v5.2.0-x64.msix` package:
+
+```text
+https://store.openrom.dpdns.org/dl/windows-msix
+```
+
+Upload it through Partner Center to have Microsoft sign and publish it for the
+Store. MSIX targets Windows 10 1809 or newer; Windows 7 SP1, 8.1 and Windows 10
+builds before 1809 should use the Setup executable or Portable ZIP. For direct
+installation, Windows only installs an MSIX that is signed or sideloaded with
+developer mode enabled.
 
 ### Setup executable
 
@@ -51,10 +66,18 @@ No installer, no registry entries, no admin rights:
 
 1. Download <https://store.openrom.dpdns.org/dl/windows-portable>.
 2. Extract the ZIP anywhere — a USB stick works.
-3. Run `OpenROM.exe`.
+3. Run `OpenROM-GUI.exe`.
 
-Keep the extracted folder intact: `OpenROM.exe` loads its bundled tools and
+Keep the extracted folder intact: `OpenROM-GUI.exe` loads its bundled tools and
 assets from alongside itself.
+
+### Windows Core CLI
+
+The standalone CLI archive contains `openrom.exe` and no Qt runtime:
+
+```text
+https://store.openrom.dpdns.org/dl/windows-core
+```
 
 :::caution[SmartScreen]
 The installer and portable build are not code-signed with an EV certificate, so
@@ -90,13 +113,24 @@ flatpak run io.github.M5Devs.OpenROM
 ```
 
 The bundle embeds its runtime repository, so the required
-`org.freedesktop.Platform` runtime is fetched automatically on first install.
+`org.kde.Platform` runtime is fetched automatically on first install.
 
-### Tarball
+### Core CLI archive
 
-The release also carries a plain Linux tarball with the app and CLI binaries.
-Extract it and run `./OpenROM` from the extracted directory, or copy
-`openrom-core` into your `PATH` for command-line use.
+The release also carries a standalone `openrom` CLI archive for x86_64 and
+arm64 with no Qt runtime:
+
+```bash
+# x86_64
+curl -L -o OpenROM-Core.zip https://store.openrom.dpdns.org/dl/linux-core
+unzip OpenROM-Core.zip -d openrom-cli
+./openrom-cli/openrom --help
+
+# arm64
+curl -L -o OpenROM-Core-arm64.zip https://store.openrom.dpdns.org/dl/linux-core-arm64
+unzip OpenROM-Core-arm64.zip -d openrom-cli-arm64
+./openrom-cli-arm64/openrom --help
+```
 
 ## macOS
 
@@ -106,6 +140,15 @@ Extract it and run `./OpenROM` from the extracted directory, or copy
 | Intel | <https://store.openrom.dpdns.org/dl/macos-x86_64> |
 
 Open the `.dmg`, drag **OpenROM** into **Applications**, then launch it.
+
+### macOS Core CLI
+
+Standalone `openrom` archives are available for both architectures:
+
+| Chip | Download |
+| --- | --- |
+| Apple Silicon | <https://store.openrom.dpdns.org/dl/macos-core-arm64> |
+| Intel | <https://store.openrom.dpdns.org/dl/macos-core-x86_64> |
 
 The app is not notarised with an Apple Developer certificate. On first launch,
 right-click the app and choose **Open**, or clear the quarantine flag:
@@ -134,5 +177,5 @@ commands on Windows, Linux and macOS.
   (`winget uninstall M5Dev.OpenROM`, `choco uninstall openrom`,
   `brew uninstall --cask openrom`).
 - **Flatpak**: `flatpak uninstall io.github.M5Devs.OpenROM`.
-- **Portable ZIP / AppImage / tarball**: delete the folder or file. Settings and
-  logs live in the OS config directory and can be removed separately.
+- **Portable ZIP / AppImage / Core CLI archive**: delete the folder or file.
+  Settings and logs live in the OS config directory and can be removed separately.

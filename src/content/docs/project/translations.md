@@ -6,21 +6,24 @@ sidebar:
 ---
 
 The OpenROM interface is translated by volunteers. Translations are managed on
-Crowdin, so you do not need to write Dart or edit `.arb` files by hand.
+Crowdin, so you do not need to write C++ or edit Qt source files by hand.
 
 ## Current scope
 
-The GUI ships 11 locales. Each locale is an `.arb` file under
-`gui/lib/l10n/`, generated into Dart at build time. `crowdin.yml` at the
-repository root defines the source and target files.
+The Qt Widgets GUI ships 12 locales: `en`, `ar`, `de`, `es`, `fr`, `it`, `ja`,
+`pt`, `ru`, `tr`, `zh` and `zh_TW`. Each locale is a Qt TS catalog under
+`gui/i18n/openrom_<locale>.ts`, compiled to `.qm` at build time. `crowdin.yml`
+at the repository root defines the source and target files. The source catalog
+is `gui/i18n/openrom_en.ts`.
 
 ## How to help
 
 1. Join the project on Crowdin via the link in
    [TRANSLATORS.md](https://github.com/M5Devs/OpenROM/blob/main/TRANSLATORS.md).
 2. Pick a language and translate the untranslated strings.
-3. Keep placeholders (`{count}`, `{name}`) and markup exactly as they appear.
+3. Keep Qt placeholders (`%1`, `%n`) and markup exactly as they appear.
 4. Leave technical terms — CHD, CUE, GDI, ISO, DAT — untranslated.
+5. Run `python3 scripts/check_qt_translations.py` before opening a pull request.
 
 Crowdin syncs approved translations back to the repository, so there is no pull
 request to open for a normal translation contribution.
@@ -30,10 +33,14 @@ request to open for a normal translation contribution.
 Adding a locale touches more than strings:
 
 1. Add the locale in Crowdin and translate a first pass.
-2. Register the locale in the app's localisation delegate and `LocaleProvider`.
-3. Confirm the layout at 125 % and 150 % text scale — German and Finnish are the
-   usual stress tests.
-4. Check right-to-left rendering if the language needs it.
+2. Add `gui/i18n/openrom_<locale>.ts` with the same message ids as
+   `openrom_en.ts`.
+3. Register the locale in `OPENROM_LOCALES` (`gui/CMakeLists.txt`), the checker,
+   `crowdin.yml` and both selector lists in `gui/src/main_window.cpp` and
+   `gui/src/settings_page.cpp`.
+4. Confirm the layout at 125 % and 150 % text scale — German is the usual stress
+   test.
+5. Check right-to-left rendering for Arabic; the Qt layout must remain RTL-safe.
 
 Open an issue first so the maintainers can confirm the locale is not already in
 progress.

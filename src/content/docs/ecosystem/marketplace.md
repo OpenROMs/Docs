@@ -19,7 +19,7 @@ version history and the download count. Installing is one of:
   deep link. OpenROM asks for confirmation, downloads the bundle, checks it
   against the published SHA-256, then installs it.
 - **From the command line** — download the `.orplug` and run
-  `openrom-core --install-plugin <file>`.
+  `openrom --install-plugin <file>`.
 - **Themes** — import an `.orskin` via **Settings → Import .orskin**, the Theme
   Editor, or by dropping the file on the window.
 
@@ -59,7 +59,7 @@ newly published extension appears within a few minutes without a redeploy.
 1. **Create a publisher profile.** Sign in to the storefront with GitHub. The
    first visit registers a publisher slug that credits every listing you ship.
 2. **Package your build.**
-   - Extensions: `openrom-core --plugin-pack <dir> --out <id>-<version>.orplug`
+   - Extensions: `openrom --plugin-pack <dir> --out <id>-<version>.orplug`
    - Themes: export `.orskin` from the Theme Editor.
    - Include a manifest with per-platform binaries and SHA-256 checksums — see
      [Plugins](../plugins/).

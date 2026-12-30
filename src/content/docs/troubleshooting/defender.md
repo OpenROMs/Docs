@@ -29,9 +29,10 @@ All three describe normal emulation tooling. None of them indicates malware.
 | --- | --- | --- |
 | v2.6.0 (PyInstaller) | 27 / 67 | PyInstaller onefile heuristic |
 | v2.6.1 (Nuitka) | 14 / 67 | Nuitka onefile heuristic |
-| v3.5.0+ through v4.1.1 (Dart) | 0–2 / 67 | Native Dart binary — near zero flags |
+| v3.5.0 through v4.1.1 (legacy builds) | 0–2 / 67 | Native binary — near zero flags |
+| v5.0.0+ (C++17 / Qt Widgets) | 0–2 / 67 | Native C++17 binaries — no script packer |
 
-The move to a native Dart binary removed essentially all detections. If you see a
+The move to native binaries removed essentially all detections. If you see a
 score far above this range, you may not have an official build.
 
 ### Which tools still get flagged
@@ -65,7 +66,7 @@ you can see exactly what is in the folder.
    [Checksums & verification](../checksums/).
 4. Add **that folder** to your antivirus exclusions if the scanner quarantines
    `chdman.exe` or `maxcso.exe`. Exclude the folder, not the whole drive.
-5. Run `OpenROM.exe` from inside the extracted folder.
+5. Run `OpenROM-GUI.exe` from inside the extracted folder.
 
 If Defender quarantines a bundled tool, restore it from **Protection history**
 after the exclusion is in place, then re-run the checksum verification.

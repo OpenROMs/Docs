@@ -119,21 +119,21 @@ structurally impossible.
 
 ## Build with `orplug-builder`
 
-The builder is built into `openrom-core` and mirrored in the GUI's **Plugin
+The builder is built into `openrom` and mirrored in the GUI's **Plugin
 Studio**.
 
 ```bash
 # 1. Scaffold a project
-openrom-core --plugin-init ./my-tool \
+openrom --plugin-init ./my-tool \
   --name "My Tool" --id my-tool --category Utility
 
 # 2. Drop your binaries into bin/<os>/<arch>/
 
 # 3. Validate the manifest, paths and SHA-256 digests
-openrom-core --plugin-validate ./my-tool
+openrom --plugin-validate ./my-tool
 
 # 4. Package (hashes binaries and writes the archive)
-openrom-core --plugin-pack ./my-tool --out ./my-tool-1.0.0.orplug
+openrom --plugin-pack ./my-tool --out ./my-tool-1.0.0.orplug
 ```
 
 `--plugin-pack` computes the SHA-256 of every binary, injects the digests into
@@ -162,9 +162,9 @@ finish on the CLI.
 ## Install a plugin
 
 ```bash
-openrom-core --install-plugin ./my-tool-1.0.0.orplug
-openrom-core --list-plugins
-openrom-core --remove-plugin my-tool
+openrom --install-plugin ./my-tool-1.0.0.orplug
+openrom --list-plugins
+openrom --remove-plugin my-tool
 ```
 
 Or use a deep link, which opens the Store with a confirmation dialog and verifies

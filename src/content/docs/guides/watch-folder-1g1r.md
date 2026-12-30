@@ -15,7 +15,7 @@ appear. It is designed for download folders, network shares and capture boxes
 where files show up while you are not looking.
 
 ```bash
-openrom-core --watch /inbox --output /out --format CHD --settle-seconds 10
+openrom --watch /inbox --output /out --format CHD --settle-seconds 10
 ```
 
 | Flag | Meaning |
@@ -49,10 +49,10 @@ handheld or a front end.
 
 ```bash
 # Preview — nothing is moved
-openrom-core --1g1r /roms/snes --dry-run
+openrom --1g1r /roms/snes --dry-run
 
 # Apply, preferring USA then Europe then Japan
-openrom-core --1g1r /roms/snes --priority "USA,Europe,Japan"
+openrom --1g1r /roms/snes --priority "USA,Europe,Japan"
 ```
 
 | Flag | Meaning |
@@ -86,15 +86,15 @@ together as a multi-disc set rather than competing.
 
 ```bash
 # 1. Rename to canonical DAT names first so titles cluster correctly
-openrom-core --import-dat nointro_snes.dat
-openrom-core --rename-roms /roms/snes
+openrom --import-dat nointro_snes.dat
+openrom --rename-roms /roms/snes
 
 # 2. Preview the 1G1R result
-openrom-core --1g1r /roms/snes --priority "USA,Europe,Japan" --dry-run
+openrom --1g1r /roms/snes --priority "USA,Europe,Japan" --dry-run
 
 # 3. Apply it
-openrom-core --1g1r /roms/snes --priority "USA,Europe,Japan"
+openrom --1g1r /roms/snes --priority "USA,Europe,Japan"
 
 # 4. Convert the survivors to a space-efficient format
-openrom-core --folder /roms/snes --format CHD
+openrom --folder /roms/snes --format CHD
 ```

@@ -75,7 +75,7 @@ Fan translations and romhacks sometimes overwrite the bytes detection relies on.
 Force the platform when that happens:
 
 ```bash
-openrom-core --input "modded.iso" --format CHD --force-platform PS2
+openrom --input "modded.iso" --format CHD --force-platform PS2
 ```
 
 Accepted values: `PS1`, `PS2`, `PSP`, `GameCube`, `Wii`, `Xbox`, `Dreamcast`,
@@ -84,8 +84,8 @@ Accepted values: `PS1`, `PS2`, `PSP`, `GameCube`, `Wii`, `Xbox`, `Dreamcast`,
 For unknown images you can also force the CHD media type:
 
 ```bash
-openrom-core --input unknown.img --format CHD --media dvd
-openrom-core --input unknown.img --format CHD --media cd --audio-codec vorbis
+openrom --input unknown.img --format CHD --media dvd
+openrom --input unknown.img --format CHD --media cd --audio-codec vorbis
 ```
 
 `--audio-codec` accepts `flac` (default, lossless) or `vorbis` (smaller).
@@ -108,10 +108,10 @@ juggling. It is the right default for almost every disc-based system.
 
 ```bash
 # Verify as part of the conversion
-openrom-core --input "game.iso" --format CHD --verify
+openrom --input "game.iso" --format CHD --verify
 
 # Verify an existing CHD without converting
-openrom-core --input "game.chd" --verify-only
+openrom --input "game.chd" --verify-only
 ```
 
 Verification runs `chdman verify` and reports the result in the log (or as JSON
@@ -120,7 +120,7 @@ with `--json`).
 ## Listing what this build supports
 
 ```bash
-openrom-core --list-formats
+openrom --list-formats
 ```
 
 The list includes plugin-provided routes once an extension is installed.

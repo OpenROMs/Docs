@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-`openrom-core` is designed to be the only thing your scripts need to call. This
+`openrom` is designed to be the only thing your scripts need to call. This
 page collects recipes that are known to work.
 
 ## Convert a library
@@ -17,7 +17,7 @@ set -euo pipefail
 SRC="/roms/ps2"
 DST="/roms/ps2-chd"
 
-openrom-core \
+openrom \
   --folder "$SRC" \
   --output "$DST" \
   --format CHD \
@@ -31,14 +31,14 @@ organised by system:
 ```bash
 find /roms -mindepth 1 -maxdepth 1 -type d | while read -r system; do
   name="$(basename "$system")"
-  openrom-core --folder "$system" --output "/out/$name" --format CHD --verify
+  openrom --folder "$system" --output "/out/$name" --format CHD --verify
 done
 ```
 
 ## Build a hash manifest
 
 ```bash
-openrom-core --json --hash "game.iso" |
+openrom --json --hash "game.iso" |
   jq -r '[.crc32, .sha1, .sha256, input_filename] | @tsv'
 ```
 
@@ -47,7 +47,7 @@ For a folder, collect one JSON object per file:
 ```bash
 : > manifest.jsonl
 for f in /roms/ps1/*.bin; do
-  openrom-core --json --hash "$f" | jq -c . >> manifest.jsonl
+  openrom --json --hash "$f" | jq -c . >> manifest.jsonl
 done
 ```
 
@@ -59,7 +59,7 @@ bit rot.
 ```bash
 find /roms -name '*.chd' -print0 |
 while IFS= read -r -d '' chd; do
-  if ! openrom-core --input "$chd" --verify-only --json |
+  if ! openrom --input "$chd" --verify-only --json |
        jq -e '.success == true' >/dev/null; then
     echo "FAILED: $chd"
   fi
@@ -69,7 +69,7 @@ done
 ## Watch a download folder
 
 ```bash
-openrom-core \
+openrom \
   --watch /downloads/roms \
   --output /roms/incoming \
   --format CHD \
@@ -85,7 +85,7 @@ systemd user unit:
 Description=OpenROM watch folder
 
 [Service]
-ExecStart=/usr/local/bin/openrom-core --watch %h/downloads/roms --output %h/roms --format CHD --settle-seconds 15
+ExecStart=/usr/local/bin/openrom --watch %h/downloads/roms --output %h/roms --format CHD --settle-seconds 15
 Restart=on-failure
 
 [Install]
@@ -103,15 +103,15 @@ A docs or patch repository can assert that every patch still applies:
 ```yaml
 - name: Check ROM tooling
   run: |
-    openrom-core --version
-    openrom-core --list-formats
+    openrom --version
+    openrom --list-formats
 ```
 
 Plugin repositories can validate and pack on every tag:
 
 ```bash
-openrom-core --plugin-validate ./my-plugin
-openrom-core --plugin-pack ./my-plugin --out "my-plugin-${TAG}.orplug"
+openrom --plugin-validate ./my-plugin
+openrom --plugin-pack ./my-plugin --out "my-plugin-${TAG}.orplug"
 ```
 
 The packer computes SHA-256 hashes for each platform binary, so the archive is
@@ -124,7 +124,7 @@ line-oriented tools. Avoid parsing the human-readable output: the labels and
 emoji are presentation, not an API.
 
 ```bash
-openrom-core --json --audit-mame --dat mame.xml --folder /roms --only-present |
+openrom --json --audit-mame --dat mame.xml --folder /roms --only-present |
   jq -r 'select(.type == "done") | .machines[] | select(.status != "complete") | "\(.status)\t\(.name)"'
 ```
 

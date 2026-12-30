@@ -88,7 +88,7 @@ export default defineConfig({
         {
           label: 'CLI Reference',
           items: [
-            { label: 'openrom-core', slug: 'cli/reference' },
+            { label: 'openrom', slug: 'cli/reference' },
             { label: 'Scripting & Automation', slug: 'cli/scripting' },
           ],
         },

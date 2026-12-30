@@ -30,19 +30,19 @@ removal — keeps a `.bak` backup and writes the cleaned ROM to a separate file.
 ## The same job in the CLI
 
 ```bash
-openrom-core --input "Cool Game.iso" --format CHD --verify
+openrom --input "Cool Game.iso" --format CHD --verify
 ```
 
 Batch the whole folder instead:
 
 ```bash
-openrom-core --folder /roms/ps2 --format CHD --compression Max --verify
+openrom --folder /roms/ps2 --format CHD --compression Max --verify
 ```
 
 Detect a file without converting it:
 
 ```bash
-openrom-core --detect "Cool Game.iso"
+openrom --detect "Cool Game.iso"
 ```
 
 ## Choosing a format

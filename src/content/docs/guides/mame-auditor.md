@@ -9,9 +9,9 @@ Arcade collections rot quietly: a clone looks fine until you discover it borrows
 ROMs from a parent set you deleted, or a CHD disappeared with the disk it lived
 on. The auditor checks all of that and gives you a per-machine verdict.
 
-The auditor is pure Dart and streams the DAT. A multi-hundred-megabyte
+The auditor is pure C++17 and streams the DAT. A multi-hundred-megabyte
 `mame.xml` is parsed in a single pass instead of being loaded into memory, so it
-runs comfortably on a laptop.
+runs comfortably on a laptop. The GUI drill-down follows the selected locale.
 
 ## What it checks
 
@@ -41,7 +41,7 @@ dashboard or a CI job.
 ## CLI
 
 ```bash
-openrom-core --audit-mame --dat mame.xml --folder /roms --json
+openrom --audit-mame --dat mame.xml --folder /roms --json
 ```
 
 | Flag | Effect |
@@ -95,6 +95,6 @@ missing chips or disks by name.
 - **Run with `--only-present` first.** It gives you a clean picture of what is
   healthy without drowning the report in machines you never collected.
 - **Audit CHDs separately.** A CHD can be present, correctly named and still
-  corrupt. Use `openrom-core --input <file>.chd --verify-only` for that.
+  corrupt. Use `openrom --input <file>.chd --verify-only` for that.
 - **Keep BIOS zips at the folder root.** The auditor looks for them beside the
   set zips, which is how MAME and most front ends expect them.
