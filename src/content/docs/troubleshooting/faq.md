@@ -102,4 +102,5 @@ paths, ROM names, usernames and CLI arguments — see
 ## How do I report a security issue?
 
 Use GitHub Security Advisories, not a public issue:
-<https://github.com/M5Devs/OpenROM/security/advisories/new>.
+<https://github.com/M5Devs/OpenROM/security/advisories/new>. See
+[Security & Privacy](../../project/security/) for the full policy.

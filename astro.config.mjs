@@ -115,6 +115,7 @@ export default defineConfig({
             { label: 'Steam Deck', slug: 'project/steam-deck' },
             { label: 'Contributing', slug: 'project/contributing' },
             { label: 'Translations', slug: 'project/translations' },
+            { label: 'Security & Privacy', slug: 'project/security' },
             { label: 'Licensing', slug: 'project/licensing' },
           ],
         },

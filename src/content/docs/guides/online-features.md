@@ -19,8 +19,8 @@ narrow about what it sends.
 | **Crash reporting (Sentry)** | OpenROM version, OS/architecture and anonymized stack trace | Only after you opt in; paths, ROM names, usernames and CLI arguments are scrubbed |
 
 No telemetry, no analytics, no accounts, and no automatic uploads. Crash
-reports are never sent unless you opt in. See the
-[Security & privacy policy](../../troubleshooting/checksums/) and the upstream
+reports are never sent unless you opt in. See
+[Security & Privacy](../../project/security/) and the upstream
 [SECURITY.md](https://github.com/M5Devs/OpenROM/blob/main/SECURITY.md).
 
 ## Hashing a ROM
