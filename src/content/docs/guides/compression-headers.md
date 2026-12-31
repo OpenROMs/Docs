@@ -21,26 +21,26 @@ reporting.
 
 ```bash
 # ZIP (no external tools)
-openrom-core --compress game.iso --format zip --level normal
+openrom --compress game.iso --format zip --level normal
 
 # 7Z (needs a 7-Zip binary)
-openrom-core --compress game.iso --format 7z --level ultra
+openrom --compress game.iso --format 7z --level ultra
 
 # Several files at once
-openrom-core --compress a.iso b.iso c.iso --format 7z --level ultra
+openrom --compress a.iso b.iso c.iso --format 7z --level ultra
 
 # A whole folder
-openrom-core --compress /roms/snes/ --format 7z --level ultra --output /backup/
+openrom --compress /roms/snes/ --format 7z --level ultra --output /backup/
 
 # Remove the source after a successful job
-openrom-core --compress game.iso --format 7z --delete-source
+openrom --compress game.iso --format 7z --delete-source
 ```
 
 ### Extracting
 
 ```bash
-openrom-core --extract game.7z
-openrom-core --extract game.zip --output /roms/extracted/
+openrom --extract game.7z
+openrom --extract game.zip --output /roms/extracted/
 ```
 
 ### 7-Zip requirement
@@ -87,7 +87,7 @@ matching, patch checksums and occasionally the emulator itself.
 ### Detect
 
 ```bash
-openrom-core --detect-header game.smc
+openrom --detect-header game.smc
 ```
 
 The detector reports a confidence level:
@@ -98,9 +98,9 @@ The detector reports a confidence level:
 ### Remove
 
 ```bash
-openrom-core --remove-header game.smc
-openrom-core --remove-header game.smc --output game_clean.sfc
-openrom-core --remove-header game.smc --no-backup
+openrom --remove-header game.smc
+openrom --remove-header game.smc --output game_clean.sfc
+openrom --remove-header game.smc --no-backup
 ```
 
 By default OpenROM writes `game.smc.bak` before doing anything and puts the

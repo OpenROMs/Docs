@@ -108,12 +108,12 @@ The Store shows the digest per version, so older releases stay verifiable.
 
 ## ROM hashes
 
-`openrom-core --hash` computes CRC32, MD5, SHA-1 and SHA-256 in a single streaming
+`openrom --hash` computes CRC32, MD5, SHA-1 and SHA-256 in a single streaming
 pass, even for multi-gigabyte images:
 
 ```bash
-openrom-core --hash "game.iso"
-openrom-core --json --hash "game.iso"
+openrom --hash "game.iso"
+openrom --json --hash "game.iso"
 ```
 
 | Digest | Used for |
@@ -128,7 +128,7 @@ openrom-core --json --hash "game.iso"
 ```bash
 find /roms -type f \( -name '*.iso' -o -name '*.chd' -o -name '*.bin' \) -print0 |
 while IFS= read -r -d '' f; do
-  openrom-core --json --hash "$f" |
+  openrom --json --hash "$f" |
     jq -r '"\(.sha256)  \($f)"' --arg f "$f"
 done > roms.sha256
 ```

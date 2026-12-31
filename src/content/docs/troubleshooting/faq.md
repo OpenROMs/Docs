@@ -62,7 +62,7 @@ Fan translations sometimes overwrite the magic bytes detection relies on. Force
 the platform:
 
 ```bash
-openrom-core --input "modded.iso" --format CHD --force-platform PS2
+openrom --input "modded.iso" --format CHD --force-platform PS2
 ```
 
 ## Is there a Flatpak?
@@ -78,7 +78,7 @@ flatpak install --user OpenROM.flatpak
 
 There is an Android companion project in the
 [OpenROMs organization](https://github.com/OpenROMs/Android). Android does not
-run the desktop Flutter build.
+run the Qt Widgets desktop build.
 
 ## Does it work on Steam Deck?
 
@@ -87,14 +87,17 @@ Yes. Use the AppImage or Flatpak build and follow the
 
 ## Can I use it without the GUI?
 
-`openrom-core` is a complete headless CLI included in every release. See the
-[CLI reference](../../cli/reference/).
+`openrom` is a complete headless C++17 CLI included in every release, with
+standalone Core CLI archives for Windows, Linux x86_64/arm64 and macOS
+arm64/x86_64. See the [CLI reference](../../cli/reference/).
 
 ## Does OpenROM phone home?
 
 No. There is no telemetry and no analytics. The optional update check,
-RetroAchievements verification and Hasheous lookup are off by default and only
-send what they must — see [RetroAchievements & Hasheous](../../guides/online-features/).
+RetroAchievements verification, Hasheous lookup and Sentry crash reporting are
+off by default and only send what they must. Crash reports are scrubbed of file
+paths, ROM names, usernames and CLI arguments — see
+[Online features](../../guides/online-features/).
 
 ## How do I report a security issue?
 

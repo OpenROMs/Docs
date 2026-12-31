@@ -1,16 +1,16 @@
 ---
-title: openrom-core Reference
+title: openrom Reference
 description: Complete flag reference for the OpenROM command-line interface.
 sidebar:
   order: 1
 ---
 
-`openrom-core` is the headless engine behind the desktop app. It ships in every
+`openrom` is the headless engine behind the desktop app. It ships in every
 release and is the supported way to script OpenROM.
 
 ```bash
-openrom-core --help
-openrom-core --version
+openrom --help
+openrom --version
 ```
 
 Running it with no arguments prints the usage summary and exits `0`.

@@ -50,9 +50,11 @@ Keep it on for archival work; disable it for throwaway test conversions.
 
 ### Language
 
-Eleven locales ship with the app. Changing the language applies immediately and
-does not restart the app. See [Translations](../../project/translations/) if your
-language is incomplete.
+Twelve locales ship with the app: English, Arabic, German, Spanish, French,
+Italian, Japanese, Portuguese, Russian, Turkish, Simplified Chinese and
+Traditional Chinese. Changing the language applies immediately and does not
+restart the app. See [Translations](../../project/translations/) if your language
+is incomplete.
 
 ### Theme
 
@@ -75,17 +77,19 @@ Override when:
 Pointing at incompatible builds is the usual cause of "unknown option" errors
 from a tool; clear the field to fall back to the bundled version.
 
-## Online features (opt-in)
+## Privacy and online features (opt-in)
 
-Both features are **off by default**. Nothing is uploaded until you enable them
-and supply credentials.
+Everything here is **off by default**. Nothing is uploaded until you enable it.
 
 | Feature | What leaves your machine |
 | --- | --- |
 | RetroAchievements | Your username and API key, plus the game hash for lookups |
 | Hasheous | The ROM's SHA-1, to identify the game |
+| Sentry crash reporting | OpenROM version, OS/architecture and an anonymized stack trace; paths, ROM names, usernames and CLI arguments are scrubbed |
 
-See [RetroAchievements & Hasheous](../../guides/online-features/) for the exact
+The first-launch consent dialog and **Settings → Privacy → Send anonymous crash
+reports (Sentry)** control crash reporting. See
+[RetroAchievements & Hasheous](../../guides/online-features/) for the exact
 request flow and how to revoke access.
 
 ## Updates

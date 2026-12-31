@@ -17,8 +17,8 @@ Download a DAT from [datomatic.no-intro.org](https://datomatic.no-intro.org/) or
 [redump.org](https://redump.org/), then import it once:
 
 ```bash
-openrom-core --import-dat nointro_snes.dat
-openrom-core --list-dats
+openrom --import-dat nointro_snes.dat
+openrom --list-dats
 ```
 
 Imported DATs are copied into the application's config directory (under `dats/`)
@@ -33,8 +33,8 @@ Multi-hundred-megabyte DATs and `mame.xml` stay memory-safe.
 ## Scan a folder
 
 ```bash
-openrom-core --scan-roms /roms/snes
-openrom-core --json --scan-roms /roms/snes
+openrom --scan-roms /roms/snes
+openrom --json --scan-roms /roms/snes
 ```
 
 The scan hashes each file and reports:
@@ -53,10 +53,10 @@ the wrong length are not misidentified.
 
 ```bash
 # Preview first
-openrom-core --rename-roms /roms/snes --dry-run
+openrom --rename-roms /roms/snes --dry-run
 
 # Apply
-openrom-core --rename-roms /roms/snes
+openrom --rename-roms /roms/snes
 ```
 
 `--dry-run` prints every proposed rename without touching the filesystem. Renames
@@ -76,18 +76,18 @@ Copier headers change both the size and the CRC. If a file refuses to match,
 
 ```bash
 # Import the DATs you care about
-for dat in dats/*.dat; do openrom-core --import-dat "$dat"; done
+for dat in dats/*.dat; do openrom --import-dat "$dat"; done
 
 # Audit what matches
-openrom-core --json --scan-roms /roms > scan.json
+openrom --json --scan-roms /roms > scan.json
 
 # Preview and apply renames
-openrom-core --rename-roms /roms --dry-run
-openrom-core --rename-roms /roms
+openrom --rename-roms /roms --dry-run
+openrom --rename-roms /roms
 
 # Trim duplicates and convert
-openrom-core --1g1r /roms --priority "USA,Europe,Japan" --dry-run
-openrom-core --folder /roms --format CHD --compression Max
+openrom --1g1r /roms --priority "USA,Europe,Japan" --dry-run
+openrom --folder /roms --format CHD --compression Max
 ```
 
 Related: [1G1R](../watch-folder-1g1r/#1g1r--one-game-one-rom) and the

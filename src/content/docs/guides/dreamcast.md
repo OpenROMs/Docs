@@ -17,7 +17,7 @@ title, region flags, peripherals (including VGA support) and the boot filename.
 ### Read the fields
 
 ```bash
-openrom-core --read-ipbin IP.BIN
+openrom --read-ipbin IP.BIN
 ```
 
 You get the maker ID, product number and version, release date, boot filename,
@@ -29,16 +29,16 @@ mojibake.
 
 ```bash
 # Enable every region
-openrom-core --write-ipbin IP.BIN --region-free
+openrom --write-ipbin IP.BIN --region-free
 
 # Enable VGA output
-openrom-core --write-ipbin IP.BIN --set-vga
+openrom --write-ipbin IP.BIN --set-vga
 
 # Set an explicit region code (J = Japan, U = USA, E = Europe)
-openrom-core --write-ipbin IP.BIN --set-region JUE
+openrom --write-ipbin IP.BIN --set-region JUE
 
 # Set a new title (Shift-JIS encoded automatically)
-openrom-core --write-ipbin IP.BIN --set-title "MY GAME"
+openrom --write-ipbin IP.BIN --set-title "MY GAME"
 ```
 
 | Flag | Effect |
@@ -61,7 +61,7 @@ A GDI is a text file that lists the tracks in a Dreamcast disc image. The
 inspector prints the parsed layout:
 
 ```bash
-openrom-core --read-gdi disc.gdi
+openrom --read-gdi disc.gdi
 ```
 
 For each track you get the track number, LBA offset, track type (audio or data),
@@ -76,7 +76,7 @@ Patcher. OpenROM applies it against an **extracted disc directory** — not a
 single file — because the patch may touch several tracks:
 
 ```bash
-openrom-core --dcp patch.dcp --disc-dir /disc/extracted --output /out/
+openrom --dcp patch.dcp --disc-dir /disc/extracted --output /out/
 ```
 
 | Flag | Meaning |
@@ -97,7 +97,7 @@ and preserve pregaps.
 ### Generate a missing CUE
 
 ```bash
-openrom-core --generate-cue game.bin
+openrom --generate-cue game.bin
 ```
 
 OpenROM inspects the sector headers to choose `MODE1/2352`, `MODE2/2352` or
@@ -106,7 +106,7 @@ OpenROM inspects the sector headers to choose `MODE1/2352`, `MODE2/2352` or
 ### Merge a multi-track set
 
 ```bash
-openrom-core --merge-bins game.cue
+openrom --merge-bins game.cue
 ```
 
 The merged files are written next to the CUE (or into `--output`) as
@@ -118,8 +118,8 @@ which is the part naive `cat`-style merging gets wrong.
 For multi-disc games (Dreamcast, PS1, Saturn, Sega CD):
 
 ```bash
-openrom-core --m3u "/roms/Shenmue"
-openrom-core --m3u "/roms/Shenmue" --absolute
+openrom --m3u "/roms/Shenmue"
+openrom --m3u "/roms/Shenmue" --absolute
 ```
 
 `--absolute` writes absolute paths, which some front ends prefer. Without it the
@@ -129,14 +129,14 @@ playlist stays relative and survives moving the folder.
 
 ```bash
 # 1. Confirm the track layout
-openrom-core --read-gdi game.gdi
+openrom --read-gdi game.gdi
 
 # 2. Make the disc region-free and enable VGA
-openrom-core --write-ipbin IP.BIN --region-free --set-vga
+openrom --write-ipbin IP.BIN --region-free --set-vga
 
 # 3. Apply a translation or widescreen hack
-openrom-core --dcp patch.dcp --disc-dir ./disc --output ./patched
+openrom --dcp patch.dcp --disc-dir ./disc --output ./patched
 
 # 4. Archive the result as CHD
-openrom-core --input game.gdi --format CHD --verify
+openrom --input game.gdi --format CHD --verify
 ```

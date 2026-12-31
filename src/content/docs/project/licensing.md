@@ -12,16 +12,16 @@ to what.
 
 | Component | Licence |
 | --- | --- |
-| OpenROM application and `openrom-core` | **GPL-3.0-or-later** |
+| OpenROM application and `openrom` CLI | **GPL-3.0-or-later** |
 | Documentation content (this site, wiki pages, guides) | **CC-BY-SA-4.0** |
 | This documentation site's code, theme and configuration | **MIT** |
 | Bundled third-party tools | Their upstream licences |
 
 ## The application — GPL-3.0
 
-The app, the CLI and the Flutter GUI are licensed under the GNU General Public
-License v3.0 or later. You may use, study, share and modify them; derivative
-works must remain under the same licence and ship their source.
+The app, the `openrom` CLI and the Qt Widgets GUI are licensed under the GNU
+General Public License v3.0 or later. You may use, study, share and modify them;
+derivative works must remain under the same licence and ship their source.
 
 Full text: [LICENSE](https://github.com/M5Devs/OpenROM/blob/main/LICENSE).
 
