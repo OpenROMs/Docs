@@ -88,9 +88,9 @@ Everything here is **off by default**. Nothing is uploaded until you enable it.
 | Sentry crash reporting | OpenROM version, OS/architecture and an anonymized stack trace; paths, ROM names, usernames and CLI arguments are scrubbed |
 
 The first-launch consent dialog and **Settings → Privacy → Send anonymous crash
-reports (Sentry)** control crash reporting. See
-[RetroAchievements & Hasheous](../../guides/online-features/) for the exact
-request flow and how to revoke access.
+reports (Sentry)** control crash reporting. See [Security & Privacy](../../project/security/)
+for the full policy and [RetroAchievements & Hasheous](../../guides/online-features/)
+for the exact request flow and how to revoke access.
 
 ## Updates
 
