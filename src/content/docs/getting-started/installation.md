@@ -1,14 +1,18 @@
 ---
 title: Installation
-description: Install OpenROM with Winget, Chocolatey, Homebrew, Flatpak, AppImage, or the portable ZIP.
+description: Install OpenROM from the Microsoft Store, Winget, Chocolatey, Homebrew, Flatpak, AppImage, or the portable ZIP.
 sidebar:
   order: 2
 ---
 
 Every release ships the Qt Widgets desktop app (`OpenROM-GUI`) together with
-the headless CLI (`openrom`) and the five platform Core CLI archives. Windows
-builds also include an unsigned MSIX package for Microsoft Store submission.
-Pick the method that matches how you like to manage software.
+the headless CLI (`openrom`) and the five platform Core CLI archives. The signed
+Windows package is published in the Microsoft Store; each GitHub release also
+carries an unsigned MSIX for offline or sideload installation. Pick the method
+that matches how you like to manage software.
+
+The full download matrix, live version, file sizes and SHA-256 checksums are on
+the [OpenROM download page](https://openrom.dpdns.org/download).
 
 :::tip[Always-latest links]
 The links on this page use the Marketplace's `/dl/<target>` redirects. They
@@ -16,9 +20,20 @@ resolve the newest GitHub release at request time, so they never go stale. The
 same files are attached to every
 [GitHub release](https://github.com/M5Devs/OpenROM/releases/latest) and mirrored
 on [SourceForge](https://sourceforge.net/projects/openrom/files/latest/download).
+See the [download page](https://openrom.dpdns.org/download) for live sizes and
+SHA-256 checksums.
 :::
 
 ## Windows
+
+### Microsoft Store
+
+[Get OpenROM from the Microsoft Store](https://apps.microsoft.com/detail/9MTFN564P8J3)
+
+The Store package is signed by Microsoft, installs in one click and updates
+automatically. It requires **Windows 10 version 2004 (build 19041) or newer**.
+Windows 7 SP1, Windows 8.1 and earlier Windows 10 builds should use the Setup
+executable or Portable ZIP.
 
 ### Winget
 
@@ -38,19 +53,19 @@ choco install openrom
 The Chocolatey package wraps the same NSIS installer that the release
 publishes.
 
-### Microsoft Store MSIX
+### MSIX package (sideload / offline)
 
-The release carries an unsigned `OpenROM-v5.2.0-x64.msix` package:
+The release carries an unsigned `OpenROM-v5.3.0-x64.msix` package:
 
 ```text
 https://store.openrom.dpdns.org/dl/windows-msix
 ```
 
-Upload it through Partner Center to have Microsoft sign and publish it for the
-Store. MSIX targets Windows 10 1809 or newer; Windows 7 SP1, 8.1 and Windows 10
-builds before 1809 should use the Setup executable or Portable ZIP. For direct
-installation, Windows only installs an MSIX that is signed or sideloaded with
-developer mode enabled.
+Use this package for offline deployment or Partner Center testing. The public
+Microsoft Store listing above is the signed, auto-updating build. MSIX targets
+**Windows 10 version 2004 (build 19041) or newer**; Windows 7 SP1 and 8.1 should
+use the Setup executable or Portable ZIP. Direct installation requires the
+package to be signed or sideloaded with developer mode enabled.
 
 ### Setup executable
 

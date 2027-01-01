@@ -31,6 +31,7 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/M5Devs/OpenROM' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/FYEjpcFYXc' },
         { icon: 'puzzle', label: 'Marketplace', href: 'https://store.openrom.dpdns.org/' },
+        { icon: 'download', label: 'Download OpenROM', href: 'https://openrom.dpdns.org/download' },
         { icon: 'external', label: 'Project website', href: 'https://openrom.dpdns.org/' },
       ],
       editLink: {
@@ -46,7 +47,30 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             property: 'og:image',
-            content: `${site}${base.replace(/\/$/, '')}/images/romeo.png`,
+            content: `${site}${base.replace(/\/$/, '')}/images/openrom-converter-1920x1080.png`,
+          },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:width', content: '1920' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:height', content: '1080' },
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:alt',
+            content: 'OpenROM converter showing a ROM card and conversion queue',
+          },
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'keywords',
+            content:
+              'OpenROM docs, chdman GUI, ISO to CHD, RVZ converter, ROM patcher, MAME CHD auditor, CSO, ZSO, BIN CUE',
           },
         },
         {
