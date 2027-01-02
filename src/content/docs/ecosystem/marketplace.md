@@ -85,6 +85,6 @@ rejected.
 ## Related links
 
 - Marketplace: <https://store.openrom.dpdns.org/>
-- Desktop app downloads: <https://store.openrom.dpdns.org/download>
+- Desktop app downloads: <https://openrom.dpdns.org/download>
 - Plugin format: [Plugins (.orplug)](../plugins/)
 - Theme format: [Themes (.orskin v2)](../themes/)
